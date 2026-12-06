@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-label="Maishang Qiutian MAXSCHAL Logo">
+  <rect x="6" y="10" width="408" height="120" rx="16" fill="#FDF8F2" stroke="#D4B896" stroke-width="2.5" />
+  <line x1="36" y1="78" x2="384" y2="78" stroke="#C59B6D" stroke-width="1.5" opacity="0.6" />
+  <text x="210" y="62" text-anchor="middle" font-family="'PingFang SC','Noto Serif SC','Songti SC',serif" font-size="38" font-weight="700" letter-spacing="8" fill="#5C3D28">麦上秋田</text>
+  <text x="210" y="107" text-anchor="middle" font-family="'Plus Jakarta Sans','Inter',sans-serif" font-size="21" font-weight="700" letter-spacing="7" fill="#8C5E3C">MAXSCHAL</text>
+</svg>
