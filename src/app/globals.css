@@ -1,0 +1,482 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-arctic-950: #050f1e;
+  --color-arctic-900: #0a192f;
+  --color-arctic-800: #112645;
+  --color-arctic-700: #1a365d;
+  --color-bincan-700: #0a4f9e;
+  --color-bincan-600: #0e63c4;
+  --color-bincan-500: #1d7be5;
+  --color-bincan-400: #3b96f6;
+  --color-cryo-400: #38bdf8;
+  --color-cryo-300: #7dd3fc;
+  --color-glacier-50: #f4f8fd;
+  --color-glacier-100: #e7f0fa;
+  --color-glacier-200: #d1e2f5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0e63c4;
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   Studio Product Cutout Integration (Matches Section Backdrops)
+   ============================================================ */
+.studio-stage-light {
+  background: radial-gradient(
+    ellipse 78% 68% at 50% 42%,
+    #ffffff 0%,
+    #f2f7fd 58%,
+    #e5effa 100%
+  );
+  position: relative;
+}
+
+.studio-stage-light::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  inset-block-end: 10%;
+  block-size: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 25, 47, 0.16) 0%,
+    rgba(10, 25, 47, 0.05) 55%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.studio-stage-dark {
+  background: radial-gradient(
+    ellipse 72% 64% at 50% 46%,
+    rgba(29, 123, 229, 0.24) 0%,
+    rgba(14, 99, 196, 0.1) 46%,
+    rgba(5, 15, 30, 0) 78%
+  );
+  position: relative;
+}
+
+.studio-stage-dark::after {
+  content: "";
+  position: absolute;
+  inset-inline: 16%;
+  inset-block-end: 6%;
+  block-size: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.22) 55%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.studio-grid-blueprint {
+  background-color: #f4f8fd;
+  background-image:
+    linear-gradient(to right, rgba(14, 99, 196, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 99, 196, 0.06) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 70% at 50% 50%, #ffffff 0%, rgba(231, 240, 250, 0.85) 100%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+
+.cutout-shadow-light {
+  filter: drop-shadow(0 16px 22px rgba(10, 25, 47, 0.15))
+    drop-shadow(0 4px 8px rgba(10, 25, 47, 0.08));
+}
+
+.cutout-shadow-dark {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 24px rgba(56, 189, 248, 0.14));
+}
+
+/* ============================================================
+   Modern Web Guidance: Native <dialog> Modal & Scroll Containment
+   ============================================================ */
+dialog.bincan-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 1.25rem;
+  background: #ffffff;
+  color: #0f172a;
+  inline-size: min(94dvw, 40rem);
+  max-block-size: min(90dvh, 48rem);
+  box-shadow: 0 28px 70px rgba(5, 15, 30, 0.32);
+  overflow: auto;
+}
+
+dialog.bincan-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.bincan-dialog::backdrop {
+  background: rgba(5, 15, 30, 0.68);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.bincan-dialog {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.22s ease-out,
+      translate 0.22s ease-out,
+      display 0.22s ease-out,
+      overlay 0.22s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.bincan-dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}
+
+/* ============================================================
+   Modern Web Guidance: Semantic <details> FAQ Accordion
+   ============================================================ */
+.bincan-faq details {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bincan-faq details[open] {
+  border-color: #93c5fd;
+  box-shadow: 0 10px 28px rgba(14, 99, 196, 0.07);
+}
+
+.bincan-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.bincan-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.bincan-faq summary::before {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex-shrink: 0;
+  background-color: #0e63c4;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.bincan-faq details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.bincan-faq details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.bincan-faq details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bincan-faq summary::before {
+    transition: rotate 0.22s ease;
+  }
+
+  .bincan-faq details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ============================================================
+   Modern Web Guidance: Responsive Container-Query Data Table
+   ============================================================ */
+.spec-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid #d1e2f5;
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.spec-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.spec-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.spec-table thead th {
+  background: #0a192f;
+  color: #f8fafc;
+  font-weight: 600;
+  padding: 0.8rem 0.75rem;
+  white-space: nowrap;
+  border-block-end: 1px solid #1e3a5f;
+}
+
+.spec-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #f8fbff;
+  color: #0a4f9e;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 0.8rem 0.75rem;
+  white-space: nowrap;
+  border-block-end: 1px solid #e2e8f0;
+  border-inline-end: 1px solid #e2e8f0;
+}
+
+.spec-table tbody td {
+  padding: 0.8rem 0.75rem;
+  color: #334155;
+  white-space: nowrap;
+  border-block-end: 1px solid #e2e8f0;
+}
+
+.spec-table tbody tr:last-child th,
+.spec-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.spec-table tbody tr:hover td {
+  background: #f4f8fd;
+}
+
+@container (width < 640px) {
+  .spec-table-wrapper {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .spec-table,
+  .spec-table thead,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table tbody tr {
+    margin-block-end: 1rem;
+    border: 1px solid #d1e2f5;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(10, 25, 47, 0.05);
+  }
+
+  .spec-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #0a192f;
+    color: #ffffff;
+    border-inline-end: 0;
+    font-size: 0.95rem;
+  }
+
+  .spec-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .spec-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+    text-align: left;
+  }
+}
+
+/* ============================================================
+   Modern Web Guidance: Post-Interaction Form Validation
+   ============================================================ */
+.rfq-input {
+  inline-size: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.625rem;
+  background: #ffffff;
+  padding: 0.675rem 0.875rem;
+  font-size: 0.9375rem;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.rfq-input:focus {
+  outline: none;
+  border-color: #0e63c4;
+  box-shadow: 0 0 0 3px rgba(14, 99, 196, 0.16);
+}
+
+.rfq-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.rfq-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #16a34a;
+}
+
+.rfq-error-msg {
+  display: none;
+  margin-block-start: 0.35rem;
+  font-size: 0.8125rem;
+  color: #b91c1c;
+}
+
+.rfq-input:is(:user-invalid, .user-invalid-fallback) + .rfq-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ============================================================
+   Partner Brand Flowing Infinite Loop Marquee
+   ============================================================ */
+@keyframes bincan-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 8%,
+    #000000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 8%,
+    #000000 92%,
+    transparent 100%
+  );
+}
+
+.partner-marquee-track {
+  display: flex;
+  inline-size: max-content;
+  will-change: transform;
+  animation: bincan-marquee-scroll 34s linear infinite;
+}
+
+.partner-marquee-viewport:hover .partner-marquee-track,
+.partner-marquee-viewport:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .partner-marquee-track {
+    animation: none;
+    inline-size: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .partner-marquee-duplicate {
+    display: none;
+  }
+}
